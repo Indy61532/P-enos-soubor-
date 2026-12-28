@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="cs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11131a"><title>DirectDrop – Přímý přenos souborů</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><div class="logo">⇄</div><span>Direct<span class="accent">Drop</span></span></div><div class="priv"><span class="dot"></span> P2P · WebRTC</div></header>
+<main>
+<section class="hero"><p class="eyebrow">PŘENOS SOUBORŮ</p><h1>Velké soubory.<br><span>Přímo mezi vámi.</span></h1><p>Propoj dva počítače a přenášej data přímo, bez nahrávání na cloud.</p></section>
+<div class="layout">
+<section class="panel" id="connection"><div class="panel-head"><span class="step">01</span><div><h2>Spojení</h2><p>Vytvoř místnost nebo se k ní připoj.</p></div><span class="status" id="status"><i></i> Odpojeno</span></div>
+<div id="setup">
+<button id="create" class="primary">Vytvořit místnost <span>＋</span></button>
+<div class="separator"><span></span>NEBO<span></span></div>
+<label for="code">Kód místnosti</label><div class="join"><input id="code" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"><button id="join">Připojit</button></div>
+</div>
+<div id="room" hidden><label>Kód místnosti</label><div class="invite"><strong id="room-code">—</strong><button id="copy" class="small">Kopírovat</button></div><p id="room-hint" class="muted" aria-live="polite"></p><button id="leave" class="secondary">Ukončit spojení</button></div>
+<div id="notice" role="status" class="notice" hidden></div></section>
+<section class="panel" id="transfer"><div class="panel-head"><span class="step">02</span><div><h2>Přenos</h2><p>Vyber soubor a pošli ho do druhého zařízení.</p></div></div>
+<div id="drop" class="drop disabled" tabindex="0" role="button" aria-label="Vybrat soubor" aria-disabled="true"><div class="file-icon">↑</div><strong>Přetáhni soubor sem</strong><span>nebo klikni a vyber soubor</span><small id="file-hint">Nejdřív se připoj k místnosti.</small></div>
+<input type="file" id="file" hidden>
+<div id="incoming" class="incoming" hidden><div class="label">Příchozí soubor</div><strong id="incoming-name"></strong><p id="incoming-size"></p><div class="actions"><button id="accept" class="primary">Uložit a přijmout</button><button id="reject" class="secondary">Odmítnout</button></div></div>
+<div id="progress" class="progress" hidden><div class="progress-head"><strong id="filename"></strong><span id="percent">0 %</span></div><div class="bar"><div id="fill"></div></div><div class="metrics"><span id="bytes">0 B</span><span id="speed">—</span><span id="eta">—</span></div><p id="transfer-status" aria-live="polite"></p><button id="cancel" class="secondary">Zrušit přenos</button></div>
+</section>
+</div>
+<section class="history panel"><div class="panel-head"><div><h2>Historie relace</h2><p>Ukládá se pouze v této otevřené kartě.</p></div><button id="clear" class="small">Vymazat</button></div><div id="history"><p class="empty">Zatím žádné přenosy.</p></div></section>
+<footer><span>DirectDrop · 0.1</span><span>Šifrovaný datový kanál · Přímé spojení · Bez cloudu pro soubory</span></footer>
+</main><script type="module" src="/app.js"></script>
+</body></html>
